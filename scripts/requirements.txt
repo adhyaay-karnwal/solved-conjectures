@@ -1,0 +1,9 @@
+mpmath
+networkx
+numpy
+ortools
+python-flint
+python-sat
+scipy
+sympy
+z3-solver

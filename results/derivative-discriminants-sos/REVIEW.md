@@ -24,7 +24,9 @@ Here $`\mathcal D_k^{(n)}=\mathop{\mathrm{disc}}(P^{(k)})`$ with the usual leadi
 | Riener, Shapiro, [arXiv:2605.25743](https://arxiv.org/abs/2605.25743) | Both statements for $`k\in\{0,1\}`$ and $`k\ge n-4`$. The square-graph version fails |
 | Cao, Wang, [arXiv:2611.20456](https://arxiv.org/abs/2611.20456) | Hyperbolic cubics in five variables are SOS-hyperbolic |
 
-None of these implies either conjecture for all $`k`$.
+| **[FlareZ123/sniper](https://github.com/FlareZ123/sniper/blob/7e549b99204e2b9b9a29848f92532100d54fa055/problems/derivative-hermite-sos/im-results/all-derivatives-agent16.md), 1 December 2026** | **Both conjectures for all $`k`$** |
+
+Apart from the last, none of these implies either conjecture for all $`k`$.
 
 ## Search on 29 December 2026
 
@@ -34,7 +36,11 @@ None of these implies either conjecture for all $`k`$.
 - **OpenAlex** by title. **Semantic Scholar** listed no citing paper. Its citation list for the 2011 paper was unavailable (rate limit)
 - **GitHub** issues and pull requests of `1337isnot1337/solved-conjectures`, `the-omega-institute/trureturing`, `PrincipiaMathOrg/math-solutions` and `aadrianvv/kiwi-math-slopdrop`
 
-We found no earlier resolution. A private or unindexed one is possible.
+This search found no earlier resolution, and that was wrong. A search of all GitHub issues later the same day found the [review thread](https://github.com/FlareZ123/sniper/issues/3879) for the proof in FlareZ123/sniper.
+
+**Dates.** The proof was [committed](https://github.com/FlareZ123/sniper/blob/7e549b99204e2b9b9a29848f92532100d54fa055/problems/derivative-hermite-sos/im-results/all-derivatives-agent16.md) on 1 December 2026. Comments of 4 December in the review thread quote its Git blob hash, `ed0a705a56537afb8a46e71c41e9308085470e7d`, so the full text existed by then.
+
+**Scope.** We read the proof and found it correct and complete. It gives the Hermite factorization for every derivative, and the discriminant statement in the differences after centring the roots. It uses positive weights on squares of $`e_{r-1}(T-x_i:i\in S)`$ over subsets $`S`$, obtained from a deletion recurrence, where our Theorem 1 uses sets $`J`$ to be avoided. We found no Lean formalization in its folder.
 
 ## Review
 
@@ -46,6 +52,6 @@ A separate Claude Opus 5.6 agent, which received the files and the source paper 
 | Own tests | $`H=A^{\mathsf T}A`$ as a symbolic identity for $`(7,2)`$ and nine smaller pairs. Discriminants against SymPy for seven pairs up to $`(9,4)`$, with multiple roots. A control with wrong weights failed as it should |
 | Match with the source | Exact, including normalization and quantifiers |
 | Lean statements | Faithful and not vacuous. `Polynomial.discr` has the source's normalization |
-| Prior art | No earlier proof of either conjecture. **Missing citation of Gao and Wagner** |
+| Prior art | No earlier proof found, which was wrong (see above). **Missing citation of Gao and Wagner** |
 
 **Changes made.** Credit to Gao and Wagner in the proof, the landing page and the table above, after reading their proof and testing their formula exactly for $`n\le7`$. Two corrections to the wording of Section 6. A narrower description of arXiv:2308.09653.
