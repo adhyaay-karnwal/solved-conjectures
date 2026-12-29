@@ -1,0 +1,7 @@
+# Catalogue
+
+## Real algebraic geometry
+
+| Result | Exact scope | Lean | Evidence |
+| --- | --- | --- | --- |
+| [Riener–Shapiro: discriminants of all derivatives are sums of squares](results/derivative-discriminants-sos/) | For every $`n`$ and $`0\le k\lt n`$, the Hermite matrix of the $`k`$-th derivative of $`\prod(T-x_i)`$ is $`A^{\mathsf T}A`$ over $`\mathbb R[x_1,\ldots,x_n]`$, and its discriminant is a sum of squares of polynomials in the $`x_i-x_j`$. Proves Conjecture 1.1 and the Hermite-matrix SOS conjecture of [arXiv:2605.25743v3](https://arxiv.org/abs/2605.25743v3). | ✅ Complete | [Proof](results/derivative-discriminants-sos/PROOF.md) · [Lean](results/derivative-discriminants-sos/FORMALIZATION.md) · [Review](results/derivative-discriminants-sos/REVIEW.md) · [Checks](results/derivative-discriminants-sos/check.py) |
