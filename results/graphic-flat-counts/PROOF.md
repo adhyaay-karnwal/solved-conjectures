@@ -2,18 +2,18 @@
 
 For a matroid $`M`$ let $`W_k(M)`$ be the number of its flats of rank $`k`$. For a finite graph $`G`$ write $`W_k(G)`$ for the number of rank-$`k`$ flats of the cycle matroid of $`G`$. The flats of the cycle matroid correspond to the partitions of $`V(G)`$ into *connected blocks*, that is, blocks $`B`$ for which $`G[B]`$ is connected: a flat gives the partition into its components, and a partition gives the set of edges inside its blocks. The rank of the flat is $`|V(G)|`$ minus the number of blocks. So $`W_k(G)`$ counts the partitions of $`V(G)`$ into $`|V(G)|-k`$ connected blocks.
 
-A sequence *has at least $`m`$ peaks* if there are indices $`k_1<l_1<k_2<l_2<\cdots<l_{m-1}<k_m`$ such that the value at each $`l_i`$ is smaller than the values at $`k_i`$ and at $`k_{i+1}`$. A unimodal sequence does not have two peaks in this sense.
+A sequence *has at least $`m`$ peaks* if there are indices $`k_1<l_1<k_2<l_2<\cdots<l_{m-1}<k_m`$ such that the value at each $`l_i`$ is smaller than the values at $`k_i`$ and at $`k_{i+1}`$. This agrees with the usual count of local maxima, where a plateau counts once: cut the index set at $`l_1,\dots,l_{m-1}`$, and take the maximum over each of the $`m`$ pieces, end points included. By the strict inequalities no maximum is attained at a cut, so each piece contains a peak. A unimodal sequence does not have two peaks.
 
 **Theorem 1.** For every $`m\ge1`$ there is a finite simple bipartite graph $`G`$ for which $`(W_k(G))_k`$ has at least $`m`$ peaks.
 
 Cycle matroids are representable over every field. So Rota's unimodality conjecture fails for graphic matroids, for regular matroids and for binary matroids.
 
-**Theorem 2.** Let $`c_1,\dots,c_m`$ be positive real numbers and let $`\varepsilon>0`$. There are an integer $`q_0`$, integers $`N\ge 0`$ and $`\Lambda>0`$, and a finite graph $`F`$ such that for every field $`K`$ with at least $`q_0`$ elements some simple $`K`$-representable matroid $`M`$ and some real $`\lambda>0`$ satisfy
+**Theorem 2.** Let $`c_1,\dots,c_m`$ be positive real numbers and let $`\varepsilon>0`$. There are integers $`q_0,N`$ and a real number $`\lambda>0`$ such that for every field $`K`$ with at least $`q_0`$ elements some simple $`K`$-representable matroid $`M`$ satisfies
 ```math
 \bigl|\lambda\,W_{N+k}(M)-c_k\bigr|<\varepsilon\qquad(k=1,\dots,m).
 ```
 
-So the ratios between consecutive Whitney numbers can be prescribed arbitrarily, up to any given error. (The integers $`N,\Lambda`$ and the graph $`F`$ appear in the proof; $`N=|E(F)|`$ does not depend on $`K`$.)
+So the ratios between consecutive Whitney numbers can be prescribed arbitrarily, up to any given error.
 
 Both theorems copy the independent sets of an auxiliary graph $`F`$ into the flats of a matroid. Write $`i_k(F)`$ for the number of independent $`k`$-subsets of $`V(F)`$, and $`I(F)=\sum_k i_k(F)`$ for the number of all independent sets, including $`\varnothing`$.
 
@@ -48,7 +48,7 @@ Let $`E(S)`$ be the set of edges of $`F`$ with both ends in $`S`$. It is disjoin
 ```
 For $`S\subseteq V`$ let $`R=\{u_e:e\in E(S)\}`$. Then $`|R|\le|E(S)|`$ and $`S\setminus R`$ is independent. The pair $`(S\setminus R,R)`$ determines $`S`$. Therefore $`\sum_S\delta^{|E(S)|}\le I(F)\sum_{R\subseteq V}\delta^{|R|}=I(F)(1+\delta)^{|V|}`$. $`\square`$
 
-If $`I`$ and $`\chi`$ are chosen uniformly, the rank in (a) is $`|I|`$ plus a sum of $`s|E|`$ independent variables that are $`1`$ with probability $`2/3`$ and $`0`$ otherwise. Its spread has order $`\sqrt{s|E|}`$. To see several peaks we need a graph $`F`$ whose independent sets fall into equally large groups with sizes much further apart than $`\sqrt{s|E|}`$.
+If $`I`$ and $`\chi`$ are chosen uniformly, the rank in (a) is $`|I|`$ plus a sum of $`s|E|`$ independent variables that are $`1`$ with probability $`2/3`$ and $`0`$ otherwise. This sum has standard deviation $`\sqrt{2s|E|}/3`$. To see several peaks we need a graph $`F`$ whose independent sets fall into equally large groups with sizes much further apart than $`\sqrt{s|E|}`$.
 
 ## 2. The auxiliary graph
 
@@ -143,7 +143,7 @@ These vectors are nonzero and pairwise not proportional, so $`M`$ is simple.
 2^{|V|}\sum_{j=0}^{N-1}\binom Nj2^{N-j}s^j\le2^{|V|}3^Ns^{N-1}.\qquad\square
 ```
 
-It remains to prescribe the numbers $`i_k(F)`$ up to a common factor. For $`\Lambda\ge1`$ and $`1\le a\le m`$ let $`n_a=\lceil(c_a\Lambda)^{1/a}\rceil`$. Let $`F_a`$ be the disjoint union of $`a`$ complete graphs with $`n_a`$ vertices, and let $`F`$ be the join of $`F_1,\dots,F_m`$: the disjoint union with all edges between different $`F_a`$ added. A nonempty independent set of $`F`$ lies in one $`F_a`$. So for $`1\le k\le m`$
+It remains to prescribe the numbers $`i_k(F)`$ up to a common factor. The construction is that of Alavi, Malde, Schwenk and Erdős (*The vertex independence sequence of a graph is not constrained*, 1987), who used it to realize every ordering of $`i_1,\dots,i_m`$. For $`\Lambda\ge1`$ and $`1\le a\le m`$ let $`n_a=\lceil(c_a\Lambda)^{1/a}\rceil`$. Let $`F_a`$ be the disjoint union of $`a`$ complete graphs with $`n_a`$ vertices, and let $`F`$ be the join of $`F_1,\dots,F_m`$: the disjoint union with all edges between different $`F_a`$ added. A nonempty independent set of $`F`$ lies in one $`F_a`$. So for $`1\le k\le m`$
 ```math
 i_k(F)=\sum_{a=k}^m\binom akn_a^k .
 ```
@@ -155,8 +155,8 @@ and this is less than $`\varepsilon/2`$ if $`s`$ is large enough. Take $`q_0`$ t
 
 ## 5. Remarks
 
-**Top-heaviness.** Theorem 1 is consistent with the theorem of Braden, Huh, Matherne, Proudfoot and Wang that $`W_0\le W_1\le\cdots\le W_{\lfloor r/2\rfloor}`$ and $`W_k\le W_{r-k}`$ for $`k\le r/2`$. All valleys must lie in the upper half of the ranks. Here the rank of $`G`$ is $`r=|V|+s|E|`$, and the peaks are near $`\frac23s|E|`$.
+**Top-heaviness.** Theorem 1 is consistent with the theorem of Braden, Huh, Matherne, Proudfoot and Wang that $`W_0\le W_1\le\cdots\le W_{\lfloor r/2\rfloor}`$ and $`W_k\le W_{r-k}`$ for $`k\le r/2`$. All valleys must lie in the upper half of the ranks. Here the rank of $`G`$ is $`r=|V|+s|E|`$, and the indices $`k_i`$ chosen in the proof are near $`\frac23s|E|`$.
 
-**Relation to earlier counterexamples.** Divoux, Larson, Lowen and Wang start from theta graphs, where log-concavity fails, and multiply $`W_k`$ by about $`q^k`$ with Whittle's $`q`$-lift, which needs a field with $`q`$ elements and leaves the class of regular matroids. Here all peaks come from a graph directly. The mechanism is the coexistence of $`m`$ kinds of typical flats, as in the bipartite graphs with non-unimodal independence sequences of Bhattacharyya and Kahn ([arXiv:1301.1752](https://arxiv.org/abs/1301.1752)).
+**Relation to earlier counterexamples.** Divoux, Larson, Lowen and Wang start from theta graphs, where log-concavity fails, and multiply $`W_k`$ by about $`q^k`$ with Whittle's $`q`$-lift, which needs a representation over a field with $`q`$ elements. For $`q>2`$ the lift contains lines with $`q+1`$ points, so it is not binary, and in particular neither regular nor graphic. Here all peaks come from a graph directly. The mechanism is the coexistence of $`m`$ kinds of typical flats, as in the bipartite graphs with non-unimodal independence sequences of Bhattacharyya and Kahn ([arXiv:1301.1752](https://arxiv.org/abs/1301.1752)).
 
 **What is not claimed.** The graphs in Theorem 1 are very large, and we do not know a small example. We do not know whether unimodality holds for planar graphs. For every fixed $`m`$ the theorem gives at least $`m`$ peaks, not exactly $`m`$.
