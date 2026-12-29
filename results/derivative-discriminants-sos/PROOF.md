@@ -23,7 +23,7 @@ Riener and Shapiro ([arXiv:2605.25743v3](https://arxiv.org/abs/2605.25743v3)) st
 - **Conjecture 1.1 (sum-of-squares question).** For all $`n\ge2`$ and $`0\le k\le n-2`$, $`\mathop{\mathrm{disc}}(P^{(k)})`$ is a sum of squares of polynomials in the differences $`x_i-x_j`$.
 - **Hermite-matrix SOS conjecture.** For all $`n\ge2`$ and $`0\le k\le n-2`$, the Hermite matrix of $`P^{(k)}/\mathop{\mathrm{lc}}(P^{(k)})`$ is an SOS matrix over $`\mathbb R[x_1,\ldots,x_n]`$.
 
-**Both are true.** Theorem 2 proves the second and Theorem 3 the first. Both follow from one identity, Theorem 1.
+**Both are true.** This was first proved in [FlareZ123/sniper](https://github.com/FlareZ123/sniper/blob/7e549b99204e2b9b9a29848f92532100d54fa055/problems/derivative-hermite-sos/im-results/all-derivatives-agent16.md) on 1 December 2026. That proof also writes the Bézoutian as a positive combination of squares, by a recurrence that deletes one root at a time, and extends it to characteristic polynomials of symmetric matrices. We learned of it after completing the proof below. Theorem 2 proves the second and Theorem 3 the first. Both follow from one identity, Theorem 1.
 
 ## 2. Notation
 

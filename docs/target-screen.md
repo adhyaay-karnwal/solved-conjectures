@@ -1,5 +1,7 @@
 # Target screen, 29 December 2026
 
+> The chosen problem had already been solved on 1 December 2026. See the [correction](../HISTORY.md).
+
 ## Search
 
 We queried arXiv for abstracts in eight subject classes containing "we conjecture", "we pose", "open problem" or "conclude with a conjecture". This gave 1,417 abstracts, 1,310 of them with a sentence that states a conjecture or question. We read the 475 most recent entries.

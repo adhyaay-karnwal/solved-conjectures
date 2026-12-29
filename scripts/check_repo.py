@@ -43,10 +43,11 @@ def check_results():
     rows = re.findall(rf"^\| \*\*(\d+)\.\*\* \[.*\]\(results/([^/)]+)/\) \| ([{STATUS}]) \|$", readme, re.M)
     if [int(rank) for rank, _, _ in rows] != list(range(1, len(rows) + 1)):
         errors.append("README ranks are not 1, 2, 3, ...")
+    earlier = re.findall(rf"^\| \[.*?\]\(results/([^/)]+)/\) \| .+ \| ([{STATUS}]) \|$", readme, re.M)
     folders = sorted(p.name for p in (ROOT / "results").iterdir() if p.is_dir())
-    if sorted(slug for _, slug, _ in rows) != folders:
-        errors.append("README table and results/ folders differ")
-    for _, slug, mark in rows:
+    if sorted([slug for _, slug, _ in rows] + [slug for slug, _ in earlier]) != folders:
+        errors.append("README tables and results/ folders differ")
+    for slug, mark in [row[1:] for row in rows] + earlier:
         need = ["README.md", "PROOF.md", "REVIEW.md", "check.py"] + ["FORMALIZATION.md"] * (mark != "⬜")
         errors.extend(f"results/{slug}/{f} is missing" for f in need if not (ROOT / "results" / slug / f).exists())
         entry = [line for line in contents.splitlines() if line.startswith("|") and f"(results/{slug}/)" in line]

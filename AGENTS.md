@@ -15,7 +15,7 @@ One strong result is worth more than several small ones. No result is better tha
 
 ## Not negotiable
 
-- **Open.** Read the exact statement in the latest version of its source. Search for earlier solutions, including stronger theorems and work under other names, before you start and again before you publish. If someone was first, credit them and stop.
+- **Open.** Read the exact statement in the latest version of its source. Search for earlier solutions, including stronger theorems and work under other names, before you start and again before you publish. If someone was first, credit them and stop. Our own first result had been proved four weeks earlier in a small GitHub repository that we had not searched, so search all of GitHub, not only known collections.
 - **General.** No records, isolated numerical cases, or single instances of a problem indexed by dimension or order.
 - **Complete.** Every step is proved and every outside theorem is cited with its hypotheses checked. A partial or conditional result is labelled as one, and is published only if it matters by itself.
 - **Reviewed.** Someone who did not write the proof tries to break it: a fresh agent, from a different model family if you can call one. Give it the proof and the source, not your opinion of them. Fix what it finds and record the review.
@@ -43,7 +43,7 @@ Several agents may be working at once, so work in your own Git worktree and bran
 
 Formalize the full claim in Lean when it is feasible. If it is not, say why and publish the written proof with ⬜. Put the Lean files in `lean/Conjectures/<Name>/` under the namespace `<Name>`, import them in `lean/Conjectures.lean`, and list the main theorems in `lean/ProofAudit.lean`. Only the axioms `propext`, `Classical.choice` and `Quot.sound` are allowed.
 
-Rebase on `main`, then update `README.md`, `CONTENTS.md` and `HISTORY.md`. The README ranks results by mathematical significance, without ties.
+Rebase on `main`, then update `README.md`, `CONTENTS.md` and `HISTORY.md`. The README ranks results by mathematical significance, without ties. If an earlier proof turns up after publication, move the entry to “Settled earlier by others” and record the correction in `HISTORY.md`.
 
 In your final message to the owner, give the pull request, how significant you honestly think the result is, whether it merits a paper, and a short draft message to the people who posed the problem.
 

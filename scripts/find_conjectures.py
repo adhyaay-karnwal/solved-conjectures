@@ -24,7 +24,7 @@ args = parser.parse_args()
 seen = set()
 for category in args.categories:
     for page in range(args.pages):
-        query = f'cat:{category} AND (abs:conjecture OR abs:"open problem" OR abs:"open question")'
+        query = f'cat:{category} AND (abs:"we conjecture" OR abs:"we ask" OR abs:"open problem" OR abs:"open question" OR abs:"remains open")'
         url = "https://export.arxiv.org/api/query?" + urllib.parse.urlencode(dict(
             search_query=query, start=100 * page, max_results=100, sortBy="submittedDate", sortOrder="descending"))
         feed = ET.fromstring(urllib.request.urlopen(url, timeout=60).read())
