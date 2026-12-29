@@ -2,7 +2,7 @@
 
 Proofs of open conjectures, each with a written argument, a check of earlier work, reproducible verification and an honest status label. The method follows [1337isnot1337/solved-conjectures](https://github.com/1337isnot1337/solved-conjectures).
 
-[Catalogue](CONTENTS.md) · [History](HISTORY.md) · [Method](AGENTS.md) · [How this target was chosen](docs/target-screen.md)
+[Catalogue](CONTENTS.md) · [History](HISTORY.md) · [Method](AGENTS.md) · [Start an agent](PROMPT.md) · [Claims](https://github.com/adhyaay-karnwal/solved-conjectures/issues?q=label%3Aclaim) · [How the first target was chosen](docs/target-screen.md)
 
 **Lean proofs of the 1 ranked result:** ✅ 1 verified · 🟡 0 partial · ⬜ 0 none
 
@@ -17,8 +17,8 @@ Proofs of open conjectures, each with a written argument, a check of earlier wor
 ## Check everything
 
 ```bash
-python3 results/derivative-discriminants-sos/check.py   # exact arithmetic, about one second
-cd lean && lake exe cache get && lake build && lake env lean ProofAudit.lean
+scripts/setup.sh   # Lean, Mathlib and Python tools; needs several GB the first time
+scripts/check.sh   # pages, exact checks and Lean proofs
 ```
 
 ## Credit
