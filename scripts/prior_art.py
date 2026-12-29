@@ -3,7 +3,8 @@
 
   python3 scripts/prior_art.py --source 2605.25743 "discriminant derivative sum of squares" "Riener Shapiro"
 
-Each quoted argument is one search. --source also lists papers citing that arXiv paper.
+Each quoted argument is one search. --source also lists papers citing that arXiv paper and
+GitHub files, issues and pull requests that mention its number.
 Finding nothing here does not show that a problem is open: read the web, citing papers and surveys too.
 """
 import argparse
@@ -71,6 +72,21 @@ def github(queries):
                 yield item["createdAt"][:10], item.get("title") or item["fullName"], item["url"]
 
 
+def mentions(source):
+    number = source.split("v")[0]
+    for kind, fields in (("issues", "repository,title,url"), ("prs", "repository,title,url"), ("code", "repository,path,url")):
+        for attempt in range(3):  # code search often fails for a moment
+            run = subprocess.run(["gh", "search", kind, number, "--limit", "30", "--json", fields], capture_output=True, text=True)
+            if run.returncode == 0:
+                break
+            time.sleep(5 * attempt)
+        if run.returncode:
+            raise RuntimeError(run.stderr.strip())
+        for item in json.loads(run.stdout):
+            name = item["repository"]["nameWithOwner"]
+            yield kind, f"{name}: {item.get('path') or item['title']}", item["url"]
+
+
 def citing(source):
     paper = "doi:10.48550/arxiv." + source.split("v")[0]
     work = json.loads(get("https://api.openalex.org/works/" + paper))
@@ -90,6 +106,7 @@ def main():
     jobs = {f.__name__: (f, args.queries) for f in (arxiv, datacite, openalex, github) if args.queries}
     if args.source:
         jobs["citing papers"] = (citing, args.source)
+        jobs["GitHub mentions of the source"] = (mentions, args.source)
 
     def run(job):
         rows, failure = {}, None

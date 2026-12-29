@@ -1,6 +1,6 @@
 # Target screen, 29 December 2026
 
-> The chosen problem had already been solved on 1 December 2026. See the [correction](../HISTORY.md).
+> The chosen problem had already been solved on 27 November 2026. See the [correction](../HISTORY.md).
 
 ## Search
 

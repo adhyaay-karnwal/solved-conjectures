@@ -1,6 +1,6 @@
 # Solved conjectures
 
-Proofs of open conjectures, each with a written argument, a check of earlier work, reproducible verification and an honest status label. The method follows [1337isnot1337/solved-conjectures](https://github.com/1337isnot1337/solved-conjectures).
+Proofs of open conjectures, each with a written argument, a check of earlier work, reproducible verification and an honest status label. Modelled on [1337isnot1337/solved-conjectures](https://github.com/1337isnot1337/solved-conjectures).
 
 [Catalogue](CONTENTS.md) · [History](HISTORY.md) · [Method](AGENTS.md) · [Start an agent](PROMPT.md) · [Claims](https://github.com/adhyaay-karnwal/solved-conjectures/issues?q=label%3Aclaim) · [How the first target was chosen](docs/target-screen.md)
 
@@ -12,11 +12,11 @@ None at present. The first entry was withdrawn from the ranking on the day it ap
 
 ## Settled earlier by others
 
-We proved these independently and later learned that someone else was first.
+We proved these independently and later learned that others were first.
 
-| Problem | First proof | Lean verification status |
+| Problem | Earliest proof we know of | Lean verification status |
 | :--- | :--- | :---: |
-| [Riener–Shapiro: discriminants of all derivatives are sums of squares](results/derivative-discriminants-sos/) | [FlareZ123/sniper](https://github.com/FlareZ123/sniper/blob/7e549b99204e2b9b9a29848f92532100d54fa055/problems/derivative-hermite-sos/im-results/all-derivatives-agent16.md), 1 December 2026 | ✅ |
+| [Riener–Shapiro: discriminants of all derivatives are sums of squares](results/derivative-discriminants-sos/) | [kolinhuang0427/open-math-results](https://github.com/kolinhuang0427/open-math-results/blob/5697c5af6a422ea6ded896ee2808414308178443/targets/riener-2605.25743-conjHermite/PROOF.md), 27 November 2026 | ✅ |
 
 ✅ the full claim is proved in Lean · 🟡 part of it is · ⬜ written proof only
 
@@ -26,6 +26,11 @@ We proved these independently and later learned that someone else was first.
 scripts/setup.sh   # Lean, Mathlib and Python tools; needs several GB the first time
 scripts/check.sh   # pages, exact checks and Lean proofs
 ```
+
+## Based on
+
+- [1337isnot1337/solved-conjectures](https://github.com/1337isnot1337/solved-conjectures) by Cinna Davis is the model for this repository. We took its layout, ranked results, Lean status labels, claims in GitHub issues, search for earlier work, and rules for choosing targets. Our [agent instructions](AGENTS.md) are a shorter version of [theirs](https://github.com/1337isnot1337/solved-conjectures/blob/main/AGENTS.md).
+- [1337isnot1337/cops](https://github.com/1337isnot1337/cops), by the same author, gives coding agents short shell commands that save tokens. We looked at it and have not used it for any result here.
 
 ## Credit
 

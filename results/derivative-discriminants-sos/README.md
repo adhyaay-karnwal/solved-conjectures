@@ -1,6 +1,6 @@
 # Riener–Shapiro: discriminants of all derivatives are sums of squares
 
-> **Not the first proof.** [FlareZ123/sniper](https://github.com/FlareZ123/sniper/blob/7e549b99204e2b9b9a29848f92532100d54fa055/problems/derivative-hermite-sos/im-results/all-derivatives-agent16.md) proved both conjectures on 1 December 2026, four weeks before this entry. We found that proof only after publishing. What follows was obtained independently.
+> **Not the first proof.** [kolinhuang0427/open-math-results](https://github.com/kolinhuang0427/open-math-results/blob/5697c5af6a422ea6ded896ee2808414308178443/targets/riener-2605.25743-conjHermite/PROOF.md) proved both conjectures on 27 November 2026, and [FlareZ123/sniper](https://github.com/FlareZ123/sniper/blob/7e549b99204e2b9b9a29848f92532100d54fa055/problems/derivative-hermite-sos/im-results/all-derivatives-agent16.md) did so again on 1 December. We found both proofs only after publishing. What follows was obtained independently.
 
 Take a polynomial with real roots $`x_1,\ldots,x_n`$. By Rolle's theorem each of its derivatives has only real roots, so each derivative has a nonnegative discriminant. Is there an algebraic reason, visible in the roots?
 
@@ -14,7 +14,8 @@ Take a polynomial with real roots $`x_1,\ldots,x_n`$. By Rolle's theorem each of
 | 2011 | [Alexandersson and Shapiro](https://arxiv.org/abs/1104.0589) | Conjectured a stronger square-graph formula for every $`k`$ |
 | 2011 | [Sanyal, Sturmfels and Vinzant](https://arxiv.org/abs/1108.2925) | Proved the case $`k=1`$ |
 | 2026 | [Riener and Shapiro](https://arxiv.org/abs/2605.25743v3) | Disproved the square-graph formula, proved $`k\ge n-4`$, and conjectured the sum of squares and the Hermite factorization for all $`k`$ |
-| 1 December 2026 | [FlareZ123/sniper](https://github.com/FlareZ123/sniper/blob/7e549b99204e2b9b9a29848f92532100d54fa055/problems/derivative-hermite-sos/im-results/all-derivatives-agent16.md) | Proved both conjectures for all $`k`$ |
+| 27 November 2026 | [kolinhuang0427/open-math-results](https://github.com/kolinhuang0427/open-math-results/blob/5697c5af6a422ea6ded896ee2808414308178443/targets/riener-2605.25743-conjHermite/PROOF.md) | Proved both conjectures for all $`k`$ |
+| 1 December 2026 | [FlareZ123/sniper](https://github.com/FlareZ123/sniper/blob/7e549b99204e2b9b9a29848f92532100d54fa055/problems/derivative-hermite-sos/im-results/all-derivatives-agent16.md) | Second proof, extended to symmetric matrices |
 | 29 December 2026 | This entry | Later independent proof, with a Lean formalization |
 
 The first pair $`(n,k)`$ left open was $`(7,2)`$.
