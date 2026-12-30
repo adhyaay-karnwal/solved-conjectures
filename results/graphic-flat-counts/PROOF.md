@@ -6,7 +6,7 @@ A sequence *has at least $`m`$ peaks* if there are indices $`k_1<l_1<k_2<l_2<\cd
 
 **Theorem 1.** For every $`m\ge1`$ there is a finite simple bipartite graph $`G`$ for which $`(W_k(G))_k`$ has at least $`m`$ peaks.
 
-Cycle matroids are representable over every field. So Rota's unimodality conjecture fails for graphic matroids, for regular matroids and for binary matroids.
+Cycle matroids are representable over every field. So Rota's unimodality conjecture fails for graphic and for regular matroids. It fails for binary matroids too, but that already follows from earlier work, see Section 5.
 
 **Theorem 2.** Let $`c_1,\dots,c_m`$ be positive real numbers and let $`\varepsilon>0`$. There are integers $`q_0,N`$ and a real number $`\lambda>0`$ such that for every field $`K`$ with at least $`q_0`$ elements some simple $`K`$-representable matroid $`M`$ satisfies
 ```math
@@ -157,6 +157,10 @@ and this is less than $`\varepsilon/2`$ if $`s`$ is large enough. Take $`q_0`$ t
 
 **Top-heaviness.** Theorem 1 is consistent with the theorem of Braden, Huh, Matherne, Proudfoot and Wang that $`W_0\le W_1\le\cdots\le W_{\lfloor r/2\rfloor}`$ and $`W_k\le W_{r-k}`$ for $`k\le r/2`$. All valleys must lie in the upper half of the ranks. Here the rank of $`G`$ is $`r=|V|+s|E|`$, and the indices $`k_i`$ chosen in the proof are near $`\frac23s|E|`$.
 
-**Relation to earlier counterexamples.** Divoux, Larson, Lowen and Wang start from theta graphs, where log-concavity fails, and multiply $`W_k`$ by about $`q^k`$ with Whittle's $`q`$-lift, which needs a representation over a field with $`q`$ elements. For $`q>2`$ the lift contains lines with $`q+1`$ points, so it is not binary, and in particular neither regular nor graphic. Here all peaks come from a graph directly. The mechanism is the coexistence of $`m`$ kinds of typical flats, as in the bipartite graphs with non-unimodal independence sequences of Bhattacharyya and Kahn ([arXiv:1301.1752](https://arxiv.org/abs/1301.1752)).
+**Relation to earlier counterexamples.** Divoux, Larson, Lowen and Wang start from theta graphs, where log-concavity fails, and multiply $`W_k`$ by about $`q^k`$ with Whittle's $`q`$-lift, which needs a representation over a field with $`q`$ elements. For $`q>2`$ the lift contains lines with $`q+1`$ points, so it is not binary.
+
+Their method does reach binary matroids if one lift over a large field is replaced by several lifts over $`\mathbb F_2`$. Each binary lift replaces $`W_i`$ by $`2^iW_i+W_{i-1}`$, so $`u`$ of them multiply $`W_i`$ by about $`2^{ui}`$. For the theta graph with paths of lengths $`1,29,29,29`$ and $`u=6`$ this gives a simple binary matroid with $`5695`$ elements and $`W_{83}<\min(W_{82},W_{84})`$, which [check.py](check.py) verifies. So for binary matroids Theorem 1 is not needed.
+
+Lifts do not reach regular or graphic matroids. Contracting a suitable set in the binary lift of a matroid with a circuit of at least three elements gives, up to parallel elements, the binary lift of a triangle. That is the Fano plane, which is not regular. In Theorem 1 all peaks come from a graph directly. The mechanism is the coexistence of $`m`$ kinds of typical flats, as in the bipartite graphs with non-unimodal independence sequences of Bhattacharyya and Kahn ([arXiv:1301.1752](https://arxiv.org/abs/1301.1752)).
 
 **What is not claimed.** The graphs in Theorem 1 are very large, and we do not know a small example. We do not know whether unimodality holds for planar graphs. For every fixed $`m`$ the theorem gives at least $`m`$ peaks, not exactly $`m`$.

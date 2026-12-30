@@ -40,7 +40,7 @@ theorem exists_vectorMatroid_ratios (m : ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 <
 
 ## Differences from the written proof
 
-- That cycle matroids of graphs are regular, and so binary, is a classical fact. It is used in the text and is not formalized.
+- That cycle matroids of graphs are regular is a classical fact. It is used in the text and is not formalized.
 - The auxiliary graph `F` may have repeated edges in Lean. The matching has one edge twice, so both building blocks have three edges, and in Theorem 2 every edge of the join is listed in both directions. This does not change the independent sets, and the resulting graphs and matroids are still simple.
 - Lean takes $`s`$ first and a prime $`p`$ with $`s^2<p\le2s^2`$, from Bertrand's postulate. The sizes of $`I`$ and $`\chi^{-1}(\{1,2\})`$ are controlled separately by Chebyshev's inequality.
 - The error in Lemma 4 is bounded by $`2^{|V|}((s+2)^N-s^N)`$.

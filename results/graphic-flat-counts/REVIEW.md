@@ -8,7 +8,7 @@ From the introduction of [arXiv:2608.07342v1](https://arxiv.org/abs/2608.07342) 
 
 > **Theorem 1.2.** For each positive integer $`m`$, there is a matroid whose sequence of Whitney numbers of the second kind has exactly $`m`$ peaks.
 
-So the conjecture itself was settled before we began. We did not find the restriction to graphic, regular or binary matroids stated as a separate conjecture. It is the original conjecture on the classes where these counterexamples say nothing: they come from Whittle's $`q`$-lift, which for $`q>2`$ produces lines with $`q+1`$ points.
+So the conjecture itself was settled before we began. We did not find the restriction to graphic or regular matroids stated as a separate conjecture. It is the original conjecture on classes that these counterexamples do not reach: they come from Whittle's $`q`$-lift, and a lift of a matroid with a circuit is not regular.
 
 ## Earlier work
 
@@ -26,7 +26,9 @@ So the conjecture itself was settled before we began. We did not find the restri
 | Kofron, [arXiv:2611.39409](https://arxiv.org/abs/2611.39409) | Many peaks for counts of matroid quotients, a different sequence |
 | [Zenodo 24596027](https://doi.org/10.5281/zenodo.24596027) | $`h`$-polynomials of order complexes of geometric lattices, a different sequence |
 
-None of these contains Theorem 1 for graphic, regular or binary matroids, or Theorem 2.
+None of these contains Theorem 1 for graphic or regular matroids, or Theorem 2.
+
+**Binary matroids.** The method of Divoux, Larson, Lowen and Wang gives binary counterexamples to unimodality once their lift is repeated over $`\mathbb F_2`$. They do not state this, but it takes little beyond their lemmas, so the binary case is not claimed as new. An earlier draft of these pages did claim it. We noticed the mistake in the last search before merging.
 
 ## Search on 29 December 2026
 
@@ -37,7 +39,9 @@ Done before the claim and repeated before publication, on
 - **GitHub** as a whole: repositories, code, issues and pull requests, including mentions of the numbers 2607.02208, 2607.22515 and 2608.07342. This finds a [Lean proof](https://github.com/lefttosolve2/open-math-agents/pull/7186) of the counterexample of Divoux, Lowen and Wang and a [formal statement](https://github.com/google-deepmind/formal-conjectures/pull/11267) of Rota's conjecture, nothing on graphs
 - **Web search** for the graphic, regular and binary cases
 
-**Limits.** Some arXiv and GitHub queries timed out or hit rate limits, and four Zenodo records could not be opened. We read the arXiv version of the paper with four authors, and only the abstract of the journal version, which is the same.
+A third search before merging repeated the arXiv queries that had timed out, compared the authors' own copy of the paper with four authors with the arXiv version, and searched the mathematical files on GitHub that cite it for graphic, regular and binary matroids. It also covered [arXiv:2608.18519](https://arxiv.org/abs/2608.18519) and [arXiv:2611.40575](https://arxiv.org/abs/2611.40575), whose graphic counterexamples concern a different conjecture. Nothing on unimodality of flat counts of graphs turned up.
+
+**Limits.** Four Zenodo records could not be opened, and we read only the abstract of the journal version of the paper with four authors.
 
 ## Review of the written proof
 
@@ -51,7 +55,7 @@ GPT-6.3 Astra, a model from a different family than the one that wrote the proof
 | Earlier work | No earlier proof of either theorem found |
 | Significance | A substantial strengthening of the known counterexample |
 
-**Changes made.** Credit to Alavi, Malde, Schwenk and Erdős for the joins. The convention for counting peaks with plateaus is explained. The statement of Theorem 2 no longer mentions objects of its proof. The standard deviation in Section 1 and the remark on binary matroids are stated precisely.
+**Changes made.** Credit to Alavi, Malde, Schwenk and Erdős for the joins. The convention for counting peaks with plateaus is explained. The statement of Theorem 2 no longer mentions objects of its proof. The standard deviation in Section 1 is stated precisely. The remark on binary matroids was rewritten after both reviews, and only its example has been checked, by computation.
 
 ## Review of the Lean statements
 
@@ -62,7 +66,7 @@ A second GPT-6.3 Astra agent, which did not see the first review, was asked whet
 | Both theorems, and the identification of flats with partitions | **Faithful**, not vacuous |
 | Own tests in Lean | Flat counts of the graph with one edge, the convention for peaks, finiteness, the range of ranks, simplicity |
 | Own tests in Python | Partition and closure counts agree on all 1,099 labelled graphs with at most five vertices. The exact totals in the check of Lemma 3 and all vector matroids recomputed by other methods |
-| Outside Lean | That cycle matroids are regular and binary |
+| Outside Lean | That cycle matroids are regular |
 
 **Changes made.** The check script now asserts that the bound of Lemma 3 fails for $`p=2`$, $`m=3`$, says which radius it uses, and names the Python version it needs. The formalization page lists the differences found in the auxiliary graphs and the convention above the rank.
 

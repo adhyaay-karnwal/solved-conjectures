@@ -2,7 +2,7 @@
 
 ## 29 December 2026 — Rota's unimodality conjecture for graphs
 
-[The numbers of flats of a graph, counted by rank, need not be unimodal](results/graphic-flat-counts/), and can have any number of peaks. The conjecture for all matroids had been disproved in July 2026 by matroids that are not binary. This entry extends the failure to graphic, regular and binary matroids. Lean verifies it, together with a theorem that prescribes the ratios of consecutive Whitney numbers.
+[The numbers of flats of a graph, counted by rank, need not be unimodal](results/graphic-flat-counts/), and can have any number of peaks. The conjecture for all matroids had been disproved in July 2026 by matroids that are not regular. This entry extends the failure to graphic and regular matroids. Lean verifies it, together with a theorem that prescribes the ratios of consecutive Whitney numbers.
 
 Four other targets were dropped before this one because the search showed that they were already settled: unimodality of the independence numbers of trees, Rota's conjecture for all matroids, unimodality of domination polynomials, and the hot spots conjecture for simply connected planar domains.
 

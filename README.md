@@ -12,7 +12,7 @@ Proofs of open conjectures, each with a written argument, a check of earlier wor
 | :--- | :---: |
 | **1.** [Rota's unimodality conjecture fails for graphs: flat counts of bipartite graphs can have any number of peaks](results/graphic-flat-counts/) | ✅ |
 
-The general conjecture was [disproved in July 2026](https://arxiv.org/abs/2607.22515) by Divoux, Lowen and Wang. The entry above settles it for graphic, regular and binary matroids.
+The general conjecture was [disproved in July 2026](https://arxiv.org/abs/2607.22515) by Divoux, Lowen and Wang. The entry above settles it for graphic and regular matroids.
 
 ## Settled earlier by others
 

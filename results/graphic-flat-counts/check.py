@@ -17,6 +17,8 @@ on this script. It tests:
      certificate that these particular graphs have m peaks, given Lemmas 1 and 2. It uses the
      radius r = floor(p^2 / (1000 m)) and a sharper variance bound than the written proof, which
      takes r = ceil(p^(15/8)); both choices work.
+  9. The remark on binary matroids: six binary lifts of a theta graph give a simple binary
+     matroid with 5695 elements whose flat counts are not unimodal.
 """
 from fractions import Fraction as Q
 from functools import lru_cache
@@ -381,6 +383,44 @@ def check_certificate():
     return "p = 2^127 - 1, m = 2, 3, 5"
 
 
+def theta_flats(strands):
+    """Flats by rank of the cycle matroid of two vertices joined by paths of these lengths."""
+    # Ends in different blocks: every path misses an edge, and the rank is the number of edges.
+    apart = [1]
+    for l in strands:
+        apart = mul(apart, [comb(l, j) for j in range(l)])
+    # Ends in one block: every path is complete or misses at least two edges, and at least one is
+    # complete. The rank is the number of edges minus (complete paths - 1).
+    some, none = [1], [1]
+    for l in strands:
+        partial = [comb(l, j) for j in range(l - 1)] or [0]
+        none = mul(none, partial)
+        some = mul(some, partial + [0] * (l - 1 - len(partial)) + [1] if l > 1 else [1])
+    none += [0] * (len(some) - len(none))
+    joined = [0] + [x - y for x, y in zip(some, none)]
+    size = max(len(apart), len(joined))
+    pad = [c + [0] * (size - len(c)) for c in (apart, joined)]
+    return trim([x + y for x, y in zip(*pad)])
+
+
+def check_binary():
+    for strands in (1, 2, 2), (2, 2, 3), (1, 2, 3, 3), (1, 3, 3, 3):
+        edges, size = [], 2
+        for l in strands:
+            path = [0] + list(range(size, size + l - 1)) + [1]
+            size += l - 1
+            edges += zip(path, path[1:])
+        assert theta_flats(strands) == trim(connected_partitions(size, edges))
+    # Example 3.2 of arXiv:2608.07342
+    assert theta_flats((1, 27, 28, 28))[77:81] == [1648585224, 75732840, 1264437, 22275]
+    W, elements = theta_flats((1, 29, 29, 29)), 88
+    for _ in range(6):  # W_i(lift) = 2^i W_i + W_{i-1}, Lemma 3.1 of the same paper with q = 2
+        W = [1] + [2**i * (W[i] if i < len(W) else 0) + W[i - 1] for i in range(1, len(W) + 1)]
+        elements = 2 * elements + 1
+    assert elements == W[1] == 5695 and W[83] < min(W[82], W[84])
+    return "5695 elements, W_83 < min(W_82, W_84)"
+
+
 def lucas_lehmer(e):
     M, x = 2**e - 1, 4
     for _ in range(e - 2):
@@ -398,5 +438,6 @@ if __name__ == "__main__":
         ("Lemma 4", check_lemma4),
         ("joins of cliques", check_joins),
         ("explicit parameters for Theorem 1", check_certificate),
+        ("a binary matroid from repeated lifts", check_binary),
     ]:
         print(f"ok  {title}: {check()}", flush=True)

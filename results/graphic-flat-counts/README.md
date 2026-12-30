@@ -4,7 +4,7 @@ Partition the vertices of a finite graph into connected blocks, and count these 
 
 **No. For every $`m`$ there is a finite simple bipartite graph for which the counts have at least $`m`$ separate peaks.**
 
-The partitions into $`|V|-k`$ connected blocks are the flats of rank $`k`$ of the graph's cycle matroid. Rota conjectured in 1970 that the numbers $`W_k`$ of rank-$`k`$ flats are unimodal for every matroid. That was disproved in July 2026, with matroids that are not binary. Our examples are cycle matroids of graphs, so the conjecture fails for graphic, for regular and for binary matroids too.
+The partitions into $`|V|-k`$ connected blocks are the flats of rank $`k`$ of the graph's cycle matroid. Rota conjectured in 1970 that the numbers $`W_k`$ of rank-$`k`$ flats are unimodal for every matroid. That was disproved in July 2026, with matroids that are not regular. Our examples are cycle matroids of graphs, so the conjecture fails for graphic and for regular matroids too.
 
 A second theorem concerns representable matroids. Given positive reals $`c_1,\dots,c_m`$ and an error $`\varepsilon`$, some simple matroid, representable over any sufficiently large field, has $`m`$ consecutive numbers $`W_{N+1},\dots,W_{N+m}`$ proportional to $`c_1,\dots,c_m`$ up to $`\varepsilon`$.
 
@@ -21,7 +21,7 @@ A second theorem concerns representable matroids. Given positive reals $`c_1,\do
 | August 2026 | [Divoux, Larson, Lowen and Wang](https://arxiv.org/abs/2608.07342) | For every $`m`$ some matroid has exactly $`m`$ peaks |
 | 29 December 2026 | This entry | At least $`m`$ peaks for cycle matroids of bipartite graphs, and prescribed ratios |
 
-**What is new is the restriction to graphs, not the failure of the general conjecture.** The earlier counterexamples use Whittle's $`q`$-lift with $`q>2`$. That operation creates lines with $`q+1`$ points, so it leaves the class of binary matroids.
+**What is new is the restriction to graphs, not the failure of the general conjecture.** The earlier counterexamples use Whittle's $`q`$-lift. A lift of a matroid with a circuit is never regular, so this method cannot give graphs. It does give binary matroids if the binary lift is repeated. We checked an example with 5695 elements, and we do not claim the binary case as new: see the [remarks](PROOF.md#5-remarks).
 
 ## The idea
 
