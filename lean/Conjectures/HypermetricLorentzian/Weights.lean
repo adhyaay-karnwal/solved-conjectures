@@ -21,6 +21,7 @@ theorem exists_list (m : n → ℕ) {k : ℕ} (hk : ∑ i, m i = k) :
   rw [g.symm.sum_comp fun x : Σ i, Fin (m i) => f x.1, Fintype.sum_sigma]
   simp
 
+omit [DecidableEq n] in
 theorem exists_lists {h : n → ℤ} (h1 : ∑ i, h i = 1) :
     ∃ (c : Fin (negMass h + 1) → n) (e : Fin (negMass h) → n), Lists h c e := by
   have hsum : ∑ i, (h i).toNat = negMass h + 1 := by

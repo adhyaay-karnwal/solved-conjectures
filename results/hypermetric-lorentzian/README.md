@@ -30,7 +30,7 @@ For an integer vector $`h`$ with $`\sum h_i=1`$, Tang and Wang conjecture
 
 ## The idea
 
-In hyperbolic 3-space an ideal point is a line spanned by some $`\psi_i\in\mathbb C^2`$, an interior point is a positive definite $`2\times2`$ matrix $`M_j`$, and twice their Lorentz product is $`\psi_i^*M_j\psi_i`$. The products of pairs of ideal points multiply to the squared modulus of a Vandermonde determinant. Hadamard's inequality then removes the $`\psi_i`$, and one needs a lower bound for the determinant of the matrix $`H`$ of the form $`\prod_j\psi^*M_j\psi`$. For three matrices there is an identity: with $`\{M,N\}=\operatorname{tr}(\operatorname{adj}(M)N)`$ and $`\delta=\det M_1\det M_2\det M_3`$,
+In hyperbolic 3-space an ideal point is a line spanned by some $`\psi_i\in\mathbb C^2`$, an interior point is a positive definite $`2\times2`$ matrix $`M_j`$, and twice their Lorentz product is $`\psi_i^*M_j\psi_i`$. Doubled in the same way, the products of pairs of ideal points multiply to the squared modulus of a Vandermonde determinant. Hadamard's inequality then removes the $`\psi_i`$, and one needs a lower bound for the determinant of the matrix $`H`$ of the form $`\prod_j\psi^*M_j\psi`$. For three matrices there is an identity: with $`\{M,N\}=\operatorname{tr}(\operatorname{adj}(M)N)`$ and $`\delta=\det M_1\det M_2\det M_3`$,
 
 ```math
 \det H=\delta\big(\{M_1,M_2\}\{M_1,M_3\}\{M_2,M_3\}+\delta\big).

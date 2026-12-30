@@ -18,7 +18,7 @@ R_{u_s}(P)=\frac{\prod_{0\le i<k\le s}p_{ik}\ \prod_{1\le j\le l\le s}p_{j'l'}}{
 
 **Theorem 2.** Let $`s\ge1`$, and let $`P`$ be a symmetric matrix of order $`2s+1`$ with exactly one positive eigenvalue, with $`p_{ii}=0`$ for the positive indices $`i=0,\dots,s`$ and all other entries positive. If the block $`(p_{ik})_{0\le i,k\le s}`$ has rank at most $`4`$, then $`R_{u_s}(P)\le 2^s`$.
 
-The matrices of Theorem 2 lie in the closure of the positive Lorentzian matrices, and $`R_{u_s}`$ does not involve the entries that vanish. In geometric terms the positive indices are ideal points, and the negative ones interior points, of a hyperbolic space, and the rank condition says that the ideal points lie on the boundary of a hyperbolic subspace of dimension at most $`3`$. The condition is empty for $`s\le3`$. Section 2 reduces positive Lorentzian matrices to matrices with $`p_{ii}=0`$ for positive $`i`$, so Theorem 1 follows from Theorem 2 and the lower bound in Section 5. For $`s\ge4`$ this reduction produces blocks of full rank $`s+1`$, so there Theorem 2 covers only a part of the boundary, and says nothing by itself about $`C(u_s)`$.
+The matrices of Theorem 2 lie in the closure of the positive Lorentzian matrices, and $`R_{u_s}`$ does not involve the entries that vanish. In geometric terms the positive indices are ideal points, and the negative ones interior points, of a hyperbolic space, and the rank condition says that the ideal points lie on the boundary of a hyperbolic subspace of dimension at most $`3`$. The condition holds automatically for $`s\le3`$. Section 2 reduces positive Lorentzian matrices to matrices with $`p_{ii}=0`$ for positive $`i`$, so Theorem 1 follows from Theorem 2 and the lower bound in Section 5. For $`s\ge4`$ this reduction produces blocks of full rank $`s+1`$, so there Theorem 2 covers only a part of the boundary, and says nothing by itself about $`C(u_s)`$.
 
 **Theorem 3.** For $`2\times2`$ Hermitian matrices put $`\{M,N\}=\operatorname{tr}(\operatorname{adj}(M)N)`$. For $`\psi\in\mathbb C^2`$ let $`v(\psi)=(\psi_1^{s-k}\psi_2^{k})_{k=0}^{s}\in\mathbb C^{s+1}`$. Let $`M_1,\dots,M_s`$ be positive definite, and let $`H=H(M_1,\dots,M_s)`$ be the Hermitian $`(s+1)\times(s+1)`$ matrix with
 
@@ -218,10 +218,10 @@ These are forward vectors with $`\langle V_{b,q},V_{b,q}\rangle=q`$ and $`\langl
 \langle x_a,x_{a'}\rangle=\tfrac12|a-a'|^2,\quad \langle x_a,V_{b,q}\rangle=\tfrac12(|a-b|^2+q),\quad\langle V_{b,q},V_{b',q'}\rangle=\tfrac12(|b-b'|^2+q+q').
 ```
 
-Take distinct points $`a_1,\dots,a_s`$, $`b_j=a_j`$ and $`q_j=q\to0`$, and then $`a_0\to\infty`$. As in (1), $`R_{u_s}`$ is $`2^s`$ times
+Take distinct points $`a_0,a_1,\dots,a_s`$, and put $`b_j=a_j`$ and $`q_j=q`$ for $`j\ge1`$. The factors $`q^s`$ cancel. Let $`q\to0`$, and then $`a_0\to\infty`$. As in (1), $`R_{u_s}`$ is $`2^s`$ times
 
 ```math
-\frac{\prod_jq_j\prod_{i<k}|a_i-a_k|^2\prod_{j<l}(|b_j-b_l|^2+q_j+q_l)}{\prod_{i,j}(|a_i-b_j|^2+q_j)}\ \longrightarrow\ 1 .
+\frac{\prod_jq_j\prod_{0\le i<k\le s}|a_i-a_k|^2\prod_{j<l}(|b_j-b_l|^2+q_j+q_l)}{\prod_{i=0}^s\prod_{j=1}^s(|a_i-b_j|^2+q_j)}\ \longrightarrow\ 1 .
 ```
 
 Adding to each $`x_i`$ a small forward timelike vector gives matrices with positive entries whose ratio is as close to $`2^s`$ as we like. So $`C(u_s)\ge2^s`$, and Theorem 1 follows. ∎
@@ -238,9 +238,9 @@ By Lemma 4 the conjecture for negative mass $`s`$ is a statement about $`\mathbb
 
 The matrix is positive semidefinite by Schur's product theorem and its diagonal entries are $`\prod_j(|a_i-b_j|^2+q_j)`$. A positive answer and Hadamard's inequality give the conjecture. We found no violation in numerical searches with $`s\le5`$, $`d\le4`$, which is evidence and not a proof.
 
-The proof of Theorem 3 does not extend directly. It uses that $`\prod_{i<k}\langle x_i,x_k\rangle`$ is the squared modulus of a determinant, which holds in $`\mathbb R^{1,3}`$ because null vectors are $`\psi\psi^*`$ with $`\psi\in\mathbb C^2`$. In higher dimensions the matrix in the Question need not be singular when one $`V_j`$ becomes null, so Step 1 fails.
+The argument of Sections 3 and 4 does not extend directly. It uses that $`\prod_{i<k}\langle x_i,x_k\rangle`$ is the squared modulus of a determinant, which holds in $`\mathbb R^{1,3}`$ because null vectors are $`\psi\psi^*`$ with $`\psi\in\mathbb C^2`$. In higher dimensions the matrix in the Question need not be singular when one $`V_j`$ becomes null, so Step 1 fails.
 
-**The equal-height case.** If all $`q_j`$ are equal, the conjectured bound holds for every $`s`$ and $`d`$. This is a theorem of [Stone](https://github.com/blakestone-x/math/tree/e0bf97efcc8cfc81db4b9085628145a8b0a39471/Algebra/Tang-Wang-Lorentzian-Hypermetric-Equal-Height-Spread-20261224) (24 December 2026), proved by a trace inequality for the Gaussian kernels $`e^{-t|x-y|^2/2}`$ integrated over $`t`$. The same integral cannot give the general case term by term. For $`a_{1,2}=\mp1`$, $`b_1=b_2=0`$, $`q=(1,12)`$ and $`e^{-t}=\tfrac34`$ the integrand has the wrong sign, although the ratio itself is $`12/13`$.
+**The equal-height case.** If all $`q_j`$ are equal, the conjectured bound holds for every $`s`$ and $`d`$. This is a theorem of [Stone](https://github.com/blakestone-x/math/tree/e0bf97efcc8cfc81db4b9085628145a8b0a39471/Algebra/Tang-Wang-Lorentzian-Hypermetric-Equal-Height-Spread-20261224) (24 December 2026), proved by a trace inequality for the Gaussian kernels $`e^{-t|x-y|^2/2}`$ integrated over $`t`$. The same integral cannot give the general case term by term. For $`a_{1,2}=\mp1`$, $`b_1=b_2=0`$, $`q=(1,12)`$ and $`e^{-t}=\tfrac34`$ the integrand has the wrong sign, although the normalized ratio $`2^{-s}R_{u_s}`$ is $`12/13`$.
 
 ## References
 

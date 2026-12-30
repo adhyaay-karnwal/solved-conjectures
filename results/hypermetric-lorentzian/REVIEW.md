@@ -25,7 +25,7 @@ None of these contains $`C(u_3)=8`$, Theorem 2, Theorem 3 or Proposition 5. One 
 
 ## Search on 29 December 2026
 
-Before the claim and again before publication: arXiv, DataCite and Zenodo by abstract, all of GitHub (repositories, code, issues, commits, and every file that mentions 2612.38194), and web searches for the seven-index constant and for determinants of products of Hermitian forms. The referee below searched independently.
+Before the claim and again before publication: arXiv, DataCite and Zenodo by abstract, GitHub as a whole (repositories, code, issues, commits, and the files that its code search lists for 2612.38194), and web searches for the seven-index constant and for determinants of products of Hermitian forms. The referee below searched independently.
 
 **Limits.** OpenAlex and its list of citing papers refused our requests on this day. The source is six days old and several groups are working on it, so an unseen parallel proof is possible. Theorem 3 and Proposition 5 are statements of classical invariant theory and may be known under other names.
 
@@ -46,7 +46,16 @@ GPT-6.3 Astra, a model from a different family than the one that wrote the proof
 
 ## Review of the Lean statements
 
-REVIEW-LEAN-PENDING
+A third GPT-6.3 Astra agent, which was not told of the first review's findings beyond this page, was asked whether the Lean statements say what the written theorem says.
+
+| Item | Finding |
+| --- | --- |
+| Definitions and the three main theorems | **Faithful**, not vacuous, and together all of Theorem 1 |
+| Own tests in Lean | Degree, negative mass and ratio of concrete weights; a matrix that satisfies the hypothesis and one that fails it; exactly one positive eigenvalue; the bound in the form $`C(h)\le2^s\le2^{d(h)}`$ with the supremum |
+| Axioms | Only the three standard ones, after compiling all files afresh |
+| Pages | The result is clearly marked as partial. Several descriptions were imprecise |
+
+**Changes made.** The table of correspondences now says which special cases of Lemma 4 and Theorem 2 are in Lean. The extremal family is described exactly. In the proof, the limit in Section 5 and two sentences in Section 6 were made precise.
 
 ## Attempts at the general case
 
