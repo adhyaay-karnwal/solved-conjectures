@@ -4,11 +4,15 @@ Proofs of open conjectures, each with a written argument, a check of earlier wor
 
 [Catalogue](CONTENTS.md) · [History](HISTORY.md) · [Method](AGENTS.md) · [Start an agent](PROMPT.md) · [Claims](https://github.com/adhyaay-karnwal/solved-conjectures/issues?q=label%3Aclaim) · [How the first target was chosen](docs/target-screen.md)
 
-**Lean proofs of the 0 ranked results:** ✅ 0 verified · 🟡 0 partial · ⬜ 0 none
+**Lean proofs of the 1 ranked result:** ✅ 1 verified · 🟡 0 partial · ⬜ 0 none
 
 ## Results
 
-None at present. The first entry was withdrawn from the ranking on the day it appeared, because an earlier proof turned up.
+| Result | Lean |
+| :--- | :---: |
+| **1.** [Rota's unimodality conjecture fails for graphs: flat counts of bipartite graphs can have any number of peaks](results/graphic-flat-counts/) | ✅ |
+
+The general conjecture was [disproved in July 2026](https://arxiv.org/abs/2607.22515) by Divoux, Lowen and Wang. The entry above settles it for graphic and regular matroids.
 
 ## Settled earlier by others
 
