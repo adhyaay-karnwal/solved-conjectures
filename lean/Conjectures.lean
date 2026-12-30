@@ -1,3 +1,4 @@
 import Conjectures.DerivativeDiscriminants.Main
 import Conjectures.GraphicFlatCounts.Main
 import Conjectures.GraphicFlatCounts.Ratios
+import Conjectures.HypermetricLorentzian.Sharp

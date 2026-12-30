@@ -10,3 +10,7 @@ standard axioms. -/
 #print axioms GraphicFlatCounts.exists_cycleMatroid_many_peaks
 #print axioms GraphicFlatCounts.exists_cycleMatroid_not_unimodal
 #print axioms GraphicFlatCounts.exists_vectorMatroid_ratios
+#print axioms HypermetricLorentzian.det_coeffMatrix
+#print axioms HypermetricLorentzian.ratio_le_of_negMass_le_three
+#print axioms HypermetricLorentzian.ratio_u₃_lt
+#print axioms HypermetricLorentzian.isLUB_ratio_u₃

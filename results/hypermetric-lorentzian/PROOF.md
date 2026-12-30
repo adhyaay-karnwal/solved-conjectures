@@ -16,9 +16,9 @@ R_{u_s}(P)=\frac{\prod_{0\le i<k\le s}p_{ik}\ \prod_{1\le j\le l\le s}p_{j'l'}}{
 
 **Theorem 1.** $`C(u_3)=8`$. Consequently $`C(h)\le 2^s\le 2^{d(h)}`$ for every $`n`$ and every integer vector $`h`$ of negative mass $`s\le 3`$ with $`d(h)>0`$.
 
-**Theorem 2.** Let $`s\ge1`$, and let $`P`$ be a positive Lorentzian matrix of order $`2s+1`$. Replace the diagonal entries $`p_{00},\dots,p_{ss}`$ of its positive block $`(p_{ik})_{0\le i,k\le s}`$ by $`0`$. If the resulting matrix has rank at most $`4`$, then $`R_{u_s}(P)\le 2^s`$.
+**Theorem 2.** Let $`s\ge1`$, and let $`P`$ be a symmetric matrix of order $`2s+1`$ with exactly one positive eigenvalue, with $`p_{ii}=0`$ for the positive indices $`i=0,\dots,s`$ and all other entries positive. If the block $`(p_{ik})_{0\le i,k\le s}`$ has rank at most $`4`$, then $`R_{u_s}(P)\le 2^s`$.
 
-For $`s\le3`$ the positive block has order at most $`4`$ and the rank condition is empty, so Theorem 1 follows from Theorem 2 and the lower bound in Section 5.
+The matrices of Theorem 2 lie in the closure of the positive Lorentzian matrices, and $`R_{u_s}`$ does not involve the entries that vanish. In geometric terms the positive indices are ideal points, and the negative ones interior points, of a hyperbolic space, and the rank condition says that the ideal points lie on the boundary of a hyperbolic subspace of dimension at most $`3`$. The condition is empty for $`s\le3`$. Section 2 reduces positive Lorentzian matrices to matrices with $`p_{ii}=0`$ for positive $`i`$, so Theorem 1 follows from Theorem 2 and the lower bound in Section 5. For $`s\ge4`$ this reduction produces blocks of full rank $`s+1`$, so there Theorem 2 covers only a part of the boundary, and says nothing by itself about $`C(u_s)`$.
 
 **Theorem 3.** For $`2\times2`$ Hermitian matrices put $`\{M,N\}=\operatorname{tr}(\operatorname{adj}(M)N)`$. For $`\psi\in\mathbb C^2`$ let $`v(\psi)=(\psi_1^{s-k}\psi_2^{k})_{k=0}^{s}\in\mathbb C^{s+1}`$. Let $`M_1,\dots,M_s`$ be positive definite, and let $`H=H(M_1,\dots,M_s)`$ be the Hermitian $`(s+1)\times(s+1)`$ matrix with
 
@@ -32,7 +32,7 @@ Then
 \det H\ \ge\ \prod_{j=1}^s\det M_j\prod_{1\le j<l\le s}\{M_j,M_l\}.
 ```
 
-**What is not proved.** The conjecture for negative mass $`s\ge4`$ without the rank condition of Theorem 2. See Section 6.
+**What is not proved.** The conjecture for general $`h`$ of negative mass $`s\ge4`$. See Section 6.
 
 ## 2. Reductions
 
@@ -44,11 +44,11 @@ d(h)=\tfrac12\Big(\sum_i|h_i|-1\Big)+\sum_i\binom{|h_i|}2=s+\sum_i\binom{|h_i|}2
 
 If $`s=0`$, then $`h`$ is a unit vector and $`d(h)=0`$. This is Tang and Wang's Proposition 1.7. So Theorem 1 needs only $`C(u_s)\le 2^s`$ for $`s=1,2,3`$, and $`C(u_3)\ge8`$.
 
-**Gram vectors.** Let $`P`$ be positive Lorentzian of order $`2s+1`$. Then $`P`$ is the Gram matrix of vectors in some $`\mathbb R^{1,m}`$, with form $`\langle\cdot,\cdot\rangle`$ of signature $`(1,m)`$. The diagonal entries are positive, so all vectors are timelike. All products are positive, so after a common sign change all vectors lie in the open forward cone. Write $`x_0,\dots,x_s`$ for the positive indices and $`V_1,\dots,V_s`$ for the negative ones.
+**Gram vectors.** Let $`s\ge1`$ and let $`P`$ be positive Lorentzian of order $`2s+1`$. Then $`P`$ is the Gram matrix of vectors in some $`\mathbb R^{1,m}`$, with form $`\langle\cdot,\cdot\rangle`$ of signature $`(1,m)`$. The diagonal entries are positive, so all vectors are timelike. All products are positive, so after a common sign change all vectors lie in the open forward cone. Write $`x_0,\dots,x_s`$ for the positive indices and $`V_1,\dots,V_s`$ for the negative ones.
 
-The entries $`\langle x_i,x_i\rangle`$ do not occur in $`R_{u_s}`$. Add $`s+1`$ new spacelike dimensions with orthonormal vectors $`\varepsilon_i`$, $`\langle\varepsilon_i,\varepsilon_i\rangle=-1`$, and replace $`x_i`$ by $`x_i+\langle x_i,x_i\rangle^{1/2}\varepsilon_i`$. The new $`x_i`$ are null vectors in the closed forward cone, and all other products are unchanged. **From now on the $`x_i`$ are null.** Their Gram matrix is the positive block of $`P`$ with diagonal replaced by $`0`$.
+The entries $`\langle x_i,x_i\rangle`$ do not occur in $`R_{u_s}`$. Add $`s+1`$ new spacelike dimensions with orthonormal vectors $`\varepsilon_i`$, $`\langle\varepsilon_i,\varepsilon_i\rangle=-1`$, and replace $`x_i`$ by $`x_i+\langle x_i,x_i\rangle^{1/2}\varepsilon_i`$. The new $`x_i`$ are null vectors in the closed forward cone, and all other products are unchanged. For a matrix as in Theorem 2 the $`x_i`$ are null from the start, the $`V_j`$ are timelike, and since all products $`\langle x_i,V_j\rangle`$, $`\langle V_j,V_l\rangle`$ are positive, all vectors are again forward after a common sign change. **From now on the $`x_i`$ are null and the $`V_j`$ timelike, all forward, with positive products.**
 
-**Lemma 4 (projection).** Let $`W=\operatorname{span}(x_0,\dots,x_s)`$, and let $`U_j`$ be the orthogonal projection of $`V_j`$ to $`W`$. Then $`W`$ is nondegenerate with signature $`(1,\dim W-1)`$, the $`U_j`$ are timelike and forward, $`\langle x_i,U_j\rangle=\langle x_i,V_j\rangle`$, and
+**Lemma 4 (projection).** Let $`W`$ be a linear subspace that contains $`x_0,\dots,x_s`$, and let $`U_j`$ be the orthogonal projection of $`V_j`$ to $`W`$. Then $`W`$ is nondegenerate with signature $`(1,\dim W-1)`$, the $`U_j`$ are timelike and forward, $`\langle x_i,U_j\rangle=\langle x_i,V_j\rangle`$, and
 
 ```math
 \prod_{j\le l}\langle V_j,V_l\rangle\ \le\ \prod_{j\le l}\langle U_j,U_l\rangle .
@@ -76,7 +76,9 @@ The matrix $`\kappa`$ is positive semidefinite. Indeed, write $`U_j/\rho_j=(w_j,
 
 a convergent sum of positive semidefinite matrices by Schur's product theorem. By the same theorem $`(\kappa_{jl}\,\beta_j\cdot\beta_l)_{j,l}`$ is positive semidefinite, so the sum of its entries is nonnegative. The exponential is at most $`1`$. ∎
 
-Hence it suffices to bound $`R_{u_s}`$ when the $`V_j`$ lie in $`W`$. Here $`\dim W\le s+1`$. The Gram matrix of the $`x_i`$ has rank $`\dim W`$, because $`W`$ is nondegenerate and spanned by them. For $`s\le 3`$ we get $`\dim W\le4`$. In Theorem 2 this is the hypothesis. In both cases we may take all vectors in $`\mathbb R^{1,3}`$.
+In the half-space coordinates of Section 5 with $`x_0`$ at infinity, $`W`$ corresponds to an affine subspace that contains $`a_1,\dots,a_s`$, and $`V_{b,q}\mapsto U`$ is $`(b,q)\mapsto(\pi(b),q+|b-\pi(b)|^2)`$ with the orthogonal projection $`\pi`$. For $`s=3`$ this is Schubr's reduction, and Lemma 4 answers the question whether it holds for $`s\ge4`$.
+
+Take $`W=\operatorname{span}(x_0,\dots,x_s)`$. It suffices to bound $`R_{u_s}`$ when the $`V_j`$ lie in $`W`$. Here $`\dim W\le s+1`$. The Gram matrix of the $`x_i`$ has rank $`\dim W`$, because $`W`$ is nondegenerate and spanned by them. For $`s\le 3`$ we get $`\dim W\le4`$. In Theorem 2 this is the hypothesis. In both cases we may take all vectors in $`\mathbb R^{1,3}`$.
 
 ## 3. Theorem 3 implies Theorem 2
 
@@ -200,17 +202,23 @@ and with (5) $`g(I)\ge\det H'\prod_l\alpha_l(1+|\lambda_l|^2)=\det H'\prod_l\{I,
 
 For $`s=3`$, $`\det H`$ is symmetric in the $`M_j`$ and by Step 1 divisible by each $`\det M_j`$ as a polynomial in the entries of all three matrices. (It vanishes when $`M_1`$ is real null and $`M_2,M_3`$ are positive definite. These points are Zariski dense in the irreducible variety $`\det M_1=0`$ in the space of triples.) The three determinants are pairwise coprime, so $`\det H=\delta\,q`$ for a polynomial $`q`$ of degree $`2`$ in each $`M_j`$. If $`M_1`$ is null, (2) and the case $`s=2`$ give $`q=\{M_1,M_2\}\{M_1,M_3\}\{M_2,M_3\}`$. So $`\det M_1`$ divides $`q-\{M_1,M_2\}\{M_1,M_3\}\{M_2,M_3\}`$, and by symmetry so do $`\det M_2`$ and $`\det M_3`$. By degree the difference is $`\gamma\delta`$ with a constant $`\gamma`$. For $`M_1=M_2=M_3=I`$ we have $`\prod\psi^*M_j\psi=(|\psi_1|^2+|\psi_2|^2)^3`$, so $`H=\operatorname{diag}(1,3,3,1)`$, $`\det H=9`$, $`\{I,I\}=2`$ and $`9=8+\gamma`$. ∎
 
-In particular, for positive Lorentzian $`P`$ the bound $`R_{u_3}(P)<8`$ is strict. The supremum is not attained.
+In particular the bound $`R_{u_3}(P)<8`$ is strict for positive Lorentzian $`P`$, and the supremum is not attained: with $`B=\{M_1,M_2\}\{M_1,M_3\}\{M_2,M_3\}`$ for the projected points, (1) and Hadamard's inequality give $`R_{u_3}(P)\le 8B/(B+\delta)`$.
 
 ## 5. The lower bound
 
-This is in Tang and Wang (4.4). For completeness: for $`a\in\mathbb R^d`$ and $`(b,q)\in\mathbb R^d\times(0,\infty)`$ there are a null vector $`x_a`$ and a timelike vector $`V_{b,q}`$ in $`\mathbb R^{1,d+1}`$, all forward, with
+The bound $`C(u_s)\ge2^s`$ is Tang and Wang's (4.4). Here is a proof in the Euclidean coordinates of their Proposition 4.3. For $`b\in\mathbb R^d`$ and $`q\ge0`$ put
+
+```math
+V_{b,q}=\Big(\tfrac{1+|b|^2+q}2,\ b,\ \tfrac{|b|^2+q-1}2\Big)\in\mathbb R^{1,d+1},\qquad x_a=V_{a,0},\qquad x_\infty=(1,0,1).
+```
+
+These are forward vectors with $`\langle V_{b,q},V_{b,q}\rangle=q`$ and $`\langle x_\infty,V_{b,q}\rangle=1`$, and
 
 ```math
 \langle x_a,x_{a'}\rangle=\tfrac12|a-a'|^2,\quad \langle x_a,V_{b,q}\rangle=\tfrac12(|a-b|^2+q),\quad\langle V_{b,q},V_{b',q'}\rangle=\tfrac12(|b-b'|^2+q+q').
 ```
 
-Take distinct points $`a_1,\dots,a_s`$, $`b_j=a_j`$, $`q_j=q\to0`$, and $`a_0\to\infty`$. As in (1), $`R_{u_s}`$ is $`2^s`$ times
+Take distinct points $`a_1,\dots,a_s`$, $`b_j=a_j`$ and $`q_j=q\to0`$, and then $`a_0\to\infty`$. As in (1), $`R_{u_s}`$ is $`2^s`$ times
 
 ```math
 \frac{\prod_jq_j\prod_{i<k}|a_i-a_k|^2\prod_{j<l}(|b_j-b_l|^2+q_j+q_l)}{\prod_{i,j}(|a_i-b_j|^2+q_j)}\ \longrightarrow\ 1 .
@@ -220,7 +228,7 @@ Adding to each $`x_i`$ a small forward timelike vector gives matrices with posit
 
 ## 6. What is missing for the full conjecture
 
-By Lemma 4 the conjecture for negative mass $`s`$ is a statement about $`\mathbb R^{1,s}`$, and the open part is $`s\ge4`$ with $`x_0,\dots,x_s`$ spanning at least five dimensions. In the coordinates of Section 5 with $`a_0\to\infty`$ it follows from this inequality.
+By Lemma 4 the conjecture for negative mass $`s`$ is a statement about $`\mathbb R^{1,s}`$, and the open part is $`s\ge4`$ with null vectors $`x_0,\dots,x_s`$ spanning at least five dimensions. In the coordinates of Section 5 with $`a_0\to\infty`$ it follows from this inequality.
 
 **Question.** Let $`a_1,\dots,a_s,b_1,\dots,b_s\in\mathbb R^d`$ and $`q_1,\dots,q_s>0`$. Is
 
@@ -230,7 +238,9 @@ By Lemma 4 the conjecture for negative mass $`s`$ is a statement about $`\mathbb
 
 The matrix is positive semidefinite by Schur's product theorem and its diagonal entries are $`\prod_j(|a_i-b_j|^2+q_j)`$. A positive answer and Hadamard's inequality give the conjecture. We found no violation in numerical searches with $`s\le5`$, $`d\le4`$, which is evidence and not a proof.
 
-The proof of Theorem 3 does not extend directly. It uses that $`\prod_{i<k}\langle x_i,x_k\rangle`$ is the squared modulus of a determinant, which holds in $`\mathbb R^{1,3}`$ because null vectors are $`\psi\psi^*`$ with $`\psi\in\mathbb C^2`$. In higher dimensions the matrix in the Question is not singular when one $`V_j`$ becomes null, so Step 1 fails.
+The proof of Theorem 3 does not extend directly. It uses that $`\prod_{i<k}\langle x_i,x_k\rangle`$ is the squared modulus of a determinant, which holds in $`\mathbb R^{1,3}`$ because null vectors are $`\psi\psi^*`$ with $`\psi\in\mathbb C^2`$. In higher dimensions the matrix in the Question need not be singular when one $`V_j`$ becomes null, so Step 1 fails.
+
+**The equal-height case.** If all $`q_j`$ are equal, the conjectured bound holds for every $`s`$ and $`d`$. This is a theorem of [Stone](https://github.com/blakestone-x/math/tree/e0bf97efcc8cfc81db4b9085628145a8b0a39471/Algebra/Tang-Wang-Lorentzian-Hypermetric-Equal-Height-Spread-20261224) (24 December 2026), proved by a trace inequality for the Gaussian kernels $`e^{-t|x-y|^2/2}`$ integrated over $`t`$. The same integral cannot give the general case term by term. For $`a_{1,2}=\mp1`$, $`b_1=b_2=0`$, $`q=(1,12)`$ and $`e^{-t}=\tfrac34`$ the integrand has the wrong sign, although the ratio itself is $`12/13`$.
 
 ## References
 
