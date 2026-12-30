@@ -1,5 +1,6 @@
 import Conjectures.GraphicFlatCounts.Auxiliary
 import Conjectures.GraphicFlatCounts.Concentration
+import Conjectures.GraphicFlatCounts.CycleMatroid
 
 /-! Theorem 1: flat counts of bipartite graphs can have arbitrarily many peaks. -/
 
@@ -351,10 +352,20 @@ theorem exists_bipartite_graph_many_peaks (m : ℕ) :
     have e3 : (400000000 : ℝ) * m ≤ (p : ℝ) ^ 2 := by nlinarith
     nlinarith
 
-/-- **Rota's unimodality conjecture fails for graphs.** -/
-theorem exists_bipartite_graph_not_unimodal :
-    ∃ (V : Type) (_ : Fintype V) (G : SimpleGraph V), G.Colorable 2 ∧ ¬ Unimodal (flatCount G) := by
-  obtain ⟨V, hV, G, hG, h⟩ := exists_bipartite_graph_many_peaks 2
+/-- **Theorem 1, for matroids.** For every `m` there is a finite bipartite graph whose cycle matroid
+has Whitney numbers with at least `m` peaks. -/
+theorem exists_cycleMatroid_many_peaks (m : ℕ) :
+    ∃ (V : Type) (_ : Fintype V) (G : SimpleGraph V),
+      G.Colorable 2 ∧ HasPeaks (whitney (cycleMatroid G)) m := by
+  obtain ⟨V, hV, G, hG, h⟩ := exists_bipartite_graph_many_peaks m
+  refine ⟨V, hV, G, hG, ?_⟩
+  rwa [show whitney (cycleMatroid G) = flatCount G from funext (whitney_cycleMatroid G)]
+
+/-- **Rota's unimodality conjecture fails for cycle matroids of graphs.** -/
+theorem exists_cycleMatroid_not_unimodal :
+    ∃ (V : Type) (_ : Fintype V) (G : SimpleGraph V),
+      G.Colorable 2 ∧ ¬ Unimodal (whitney (cycleMatroid G)) := by
+  obtain ⟨V, hV, G, hG, h⟩ := exists_cycleMatroid_many_peaks 2
   exact ⟨V, hV, G, hG, h.not_unimodal⟩
 
 end GraphicFlatCounts
