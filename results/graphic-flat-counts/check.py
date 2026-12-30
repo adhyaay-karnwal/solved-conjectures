@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Exact checks of the lemmas in PROOF.md.
 
-Standard library only; all arithmetic is in integers and fractions. The proof does not depend
+Standard library only, Python 3.10 or newer; all arithmetic is in integers and fractions. The proof does not depend
 on this script. It tests:
 
   1. Flats of cycle matroids are the partitions into connected blocks (closure computation
@@ -14,7 +14,9 @@ on this script. It tests:
   6. Lemma 4, by computing all flats of M(F, A) over a prime field.
   7. The independence numbers of joins of cliques used for Theorem 2.
   8. The inequalities in the proof of Theorem 1, with explicit p and s, for m = 2, 3, 5: a
-     certificate that these particular graphs have m peaks, given Lemmas 1 and 2.
+     certificate that these particular graphs have m peaks, given Lemmas 1 and 2. It uses the
+     radius r = floor(p^2 / (1000 m)) and a sharper variance bound than the written proof, which
+     takes r = ceil(p^(15/8)); both choices work.
 """
 from fractions import Fraction as Q
 from functools import lru_cache
@@ -270,6 +272,7 @@ def check_lemma3():
         if m == 2:
             assert direct == total_independent(2, 2)
         assert ratio >= 1
+        assert (ratio > 3 * m) == (m == 3)  # the bound of Lemma 3 fails for p = 2, m = 3
         out.append(f"I/Q^n = {float(ratio):.4f} for m = {m}")
     return "p = 2: " + ", ".join(out)
 

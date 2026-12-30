@@ -1,5 +1,13 @@
 # Catalogue
 
+## Results
+
+### Matroid theory and graph theory
+
+| Result | Exact scope | Lean | Evidence |
+| --- | --- | --- | --- |
+| [Rota's unimodality conjecture fails for graphs](results/graphic-flat-counts/) | For every $`m`$ some finite simple bipartite graph has a cycle matroid whose numbers of flats by rank have at least $`m`$ peaks. Hence unimodality fails for graphic, regular and binary matroids. Also: over every sufficiently large field, $`m`$ consecutive Whitney numbers of a simple representable matroid can be proportional to any positive reals up to a given error. The conjecture for all matroids was disproved earlier in [arXiv:2607.22515](https://arxiv.org/abs/2607.22515), and arbitrarily many peaks for non-binary matroids are in [arXiv:2608.07342](https://arxiv.org/abs/2608.07342). | ✅ Complete | [Proof](results/graphic-flat-counts/PROOF.md) · [Lean](results/graphic-flat-counts/FORMALIZATION.md) · [Review](results/graphic-flat-counts/REVIEW.md) · [Checks](results/graphic-flat-counts/check.py) |
+
 ## Settled earlier by others
 
 ### Real algebraic geometry
