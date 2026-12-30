@@ -1,5 +1,9 @@
 # History
 
+## 29 December 2026 — Lorentzian matrices: the seven-index case
+
+[The conjecture of Tang and Wang](results/hypermetric-lorentzian/) on sharp constants for hypermetric ratios holds whenever the negative weights sum to at least $`-3`$. The first open constant, for seven indices, is $`8`$. Lean verifies both. The proof rests on an identity for the determinant of a product of three binary Hermitian forms, and for more forms the identity becomes an inequality. The conjecture stays open for larger negative weights.
+
 ## 29 December 2026 — Rota's unimodality conjecture for graphs
 
 [The numbers of flats of a graph, counted by rank, need not be unimodal](results/graphic-flat-counts/), and can have any number of peaks. The conjecture for all matroids had been disproved in July 2026 by matroids that are not regular. This entry extends the failure to graphic and regular matroids. Lean verifies it, together with a theorem that prescribes the ratios of consecutive Whitney numbers.

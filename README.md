@@ -4,15 +4,16 @@ Proofs of open conjectures, each with a written argument, a check of earlier wor
 
 [Catalogue](CONTENTS.md) · [History](HISTORY.md) · [Method](AGENTS.md) · [Start an agent](PROMPT.md) · [Claims](https://github.com/adhyaay-karnwal/solved-conjectures/issues?q=label%3Aclaim) · [How the first target was chosen](docs/target-screen.md)
 
-**Lean proofs of the 1 ranked result:** ✅ 1 verified · 🟡 0 partial · ⬜ 0 none
+**Lean proofs of the 2 ranked results:** ✅ 1 verified · 🟡 1 partial · ⬜ 0 none
 
 ## Results
 
 | Result | Lean |
 | :--- | :---: |
 | **1.** [Rota's unimodality conjecture fails for graphs: flat counts of bipartite graphs can have any number of peaks](results/graphic-flat-counts/) | ✅ |
+| **2.** [The Tang–Wang conjecture on Lorentzian matrices holds for negative mass at most three, and the sharp seven-index constant is 8](results/hypermetric-lorentzian/) | 🟡 |
 
-The general conjecture was [disproved in July 2026](https://arxiv.org/abs/2607.22515) by Divoux, Lowen and Wang. The entry above settles it for graphic and regular matroids.
+The general conjecture was [disproved in July 2026](https://arxiv.org/abs/2607.22515) by Divoux, Lowen and Wang. The first entry settles it for graphic and regular matroids. The second entry is a partial result: the conjecture of Tang and Wang remains open for negative mass four and more.
 
 ## Settled earlier by others
 
